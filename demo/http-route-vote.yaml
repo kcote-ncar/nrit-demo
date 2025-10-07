@@ -1,0 +1,17 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: vote-route
+  namespace: demo
+spec:
+  parentRefs:
+  - name: nrit-gateway
+  hostnames:
+  - "vote.nrit.ucar.edu"
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: vote
+      port: 80

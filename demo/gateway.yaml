@@ -1,0 +1,13 @@
+# Gateway
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: nrit-gateway
+  namespace: demo
+spec:
+  gatewayClassName: cilium
+  listeners:
+  - name: http
+    port: 80
+    protocol: HTTP
+    hostname: "vote.nrit.ucar.edu"
